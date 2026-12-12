@@ -1,8 +1,9 @@
 # Air Gesture — Downloads
 
 Control an Android phone with hand gestures in front of the front camera.
-Floating pointer, pinch to click, scroll, Home/Back, volume. No root, no microphone,
-fully offline. Source code is private; this repository only hosts installable builds.
+Floating pointer, pinch tap/long-press/drag, tiered scroll, Home/Back/recenter,
+two-hand zoom, two-hand volume. No root, no microphone, fully offline.
+Source code is private; this repository only hosts installable builds.
 
 ## Download
 
@@ -23,14 +24,29 @@ If Play Protect warns about an unknown developer, choose **Install anyway**
 
 ## Gestures
 
+One hand (the hand on the right side of the screen is the pointer hand):
+
 | Gesture | Action |
 |---|---|
 | Index finger | Move the pointer |
-| Pinch (thumb + index) | Click |
-| Two fingers up | Scroll mode, move hand up/down |
-| Open palm | Home |
-| Fist | Back |
-| Thumb up / down | Volume |
+| Quick pinch (thumb + index) | Tap at the pointer |
+| Pinch and hold | Long press; move the hand to drag |
+| Pinky finger | Home |
+| Open palm | Back |
+| Fist | Recenter the pointer |
+| Thumb up / down | Scroll |
+| Thumb + index up / down | Smooth scroll |
+| Thumb + index + middle up / down | Fast scroll |
+
+Two hands (right hand stays the pointer):
+
+| Gesture | Action |
+|---|---|
+| Raise the left index finger | Zoom mode — pointer becomes a zoom icon |
+| Both hands pinch, move hands apart | Zoom in |
+| Both hands pinch, move hands together | Zoom out |
+| Lower the left hand | Back to the pointer |
+| Left fist + thumb up / down | Volume up / down |
 
 ## Requirements
 
@@ -45,6 +61,14 @@ If Play Protect warns about an unknown developer, choose **Install anyway**
 - The camera indicator stays visible while gesture mode is on.
 
 ## Changelog
+
+### v0.3.0
+- New gesture map: quick pinch = tap; pinch-hold = long press; pinch-hold + move = drag.
+- Pinky = Home, palm = Back, fist = recenter the pointer.
+- Thumb up/down = scroll; add index for smooth scroll; add middle for fast scroll.
+- Two-hand zoom: raise the left index, then pinch with both hands and move apart/together.
+- Two-hand volume: left fist + thumb up/down (single-hand volume removed).
+- Real continuous touches for pinch, so native long-press and drag work.
 
 ### v0.2.0
 - Tap now lands exactly on the visible pointer (fixed offset).
