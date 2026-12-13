@@ -62,6 +62,12 @@ Two hands (right hand stays the pointer):
 
 ## Changelog
 
+### v0.3.1
+- Fixed pinch not clicking: a relaxed fist now ends the pinch and lifts the finger.
+- Taps no longer drift: the pointer holds still for 250 ms after the pinch starts.
+- Tap vs drag rebuilt: small hand wobble no longer cancels a click.
+- Safety: a stuck pinch lifts the finger after 12 seconds.
+
 ### v0.3.0
 - New gesture map: quick pinch = tap; pinch-hold = long press; pinch-hold + move = drag.
 - Pinky = Home, palm = Back, fist = recenter the pointer.
