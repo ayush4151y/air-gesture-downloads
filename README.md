@@ -59,8 +59,17 @@ Two hands (right hand stays the pointer):
 - Banking apps and password fields block injected taps (Android security).
 - Stop from the app or the persistent notification.
 - The camera indicator stays visible while gesture mode is on.
+- The app has no Internet permission; everything runs offline on the phone.
 
 ## Changelog
+
+### v0.3.2
+- Fixed a crash when stopping gesture mode (the app used to close down mid-frame).
+- Camera and tracking errors are now reported instead of failing silently; if the GPU
+  tracking delegate dies, the app keeps working on the CPU.
+- Camera frames are released as soon as they are processed, so long sessions stay smooth.
+- The Start button is no longer stuck disabled after accessibility is switched on.
+- The app no longer asks for Internet access — it is fully offline.
 
 ### v0.3.1
 - Fixed pinch not clicking: a relaxed fist now ends the pinch and lifts the finger.
