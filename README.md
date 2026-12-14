@@ -1,13 +1,25 @@
 # Air Gesture — Downloads
 
 Control an Android phone with hand gestures in front of the front camera.
-Floating pointer, pinch tap/long-press/drag, tiered scroll, Home/Back/recenter,
-two-hand zoom, two-hand volume. No root, no microphone, fully offline.
+Floating pointer, pinch tap, index+middle hold/drag, palm-orientation scroll, Back/Home/
+recenter, two-hand zoom and volume. No root, no microphone, fully offline.
 Source code is private; this repository only hosts installable builds.
 
 ## Download
 
 Get the latest APK from the [Releases page](../../releases/latest).
+
+All versions stay available on the [Releases page](../../releases) — pick any tag:
+
+| Version | APK | Notes |
+|---|---|---|
+| v0.3.3 | `air-gesture-v0.3.3.apk` | New one-hand gesture map, gated two-hand zoom/volume |
+| v0.3.2 | `air-gesture-v0.3.2.apk` | Stop-crash fix, offline build (no Internet permission) |
+| v0.3.1 | `air-gesture-v0.3.1.apk` | Pinch click fix |
+| v0.3.0 | `air-gesture-v0.3.0.apk` | Gesture map with two-hand zoom/volume |
+| v0.2.0 | `air-gesture-v0.2.0.apk` | Pointer/smoothing fixes |
+
+Every build is signed with the same key, so any version installs over any older one.
 
 ## Install
 
@@ -24,29 +36,32 @@ If Play Protect warns about an unknown developer, choose **Install anyway**
 
 ## Gestures
 
-One hand (the hand on the right side of the screen is the pointer hand):
+One hand at a time (the hand on the right side of the screen is the pointer hand):
 
 | Gesture | Action |
 |---|---|
 | Index finger | Move the pointer |
-| Quick pinch (thumb + index) | Tap at the pointer |
-| Pinch and hold | Long press; move the hand to drag |
-| Pinky finger | Home |
-| Open palm | Back |
+| Pinch (thumb + index) | Tap at the pointer |
+| Index + middle finger | Press and hold; move to drag, drop the middle finger to lift |
+| Pinky finger | Back |
+| Pinky + ring finger | Home |
 | Fist | Recenter the pointer |
-| Thumb up / down | Scroll |
-| Thumb + index up / down | Smooth scroll |
-| Thumb + index + middle up / down | Fast scroll |
+| Palm facing the camera | Scroll down |
+| Back of the hand facing the camera | Scroll up |
 
-Two hands (right hand stays the pointer):
+Scroll speed follows how open the hand is: closed hand = no scroll, half open = one
+step, fully open = fast scroll. Both palm sides scroll.
+
+Two hands work only after the left hand is **deliberately brought closer to the camera**
+(it must look bigger than the right hand). A left hand just sitting in view is ignored,
+so the pointer keeps working normally.
 
 | Gesture | Action |
 |---|---|
-| Raise the left index finger | Zoom mode — pointer becomes a zoom icon |
-| Both hands pinch, move hands apart | Zoom in |
-| Both hands pinch, move hands together | Zoom out |
+| Left index finger up (left hand brought forward) | Zoom mode |
+| Both hands pinch, move hands apart / together | Zoom in / out |
 | Lower the left hand | Back to the pointer |
-| Left fist + thumb up / down | Volume up / down |
+| Left fist + thumb up / down (left hand brought forward) | Volume up / down |
 
 ## Requirements
 
@@ -62,6 +77,15 @@ Two hands (right hand stays the pointer):
 - The app has no Internet permission; everything runs offline on the phone.
 
 ## Changelog
+
+### v0.3.3
+- New one-hand gesture map: pinch is a tap; index + middle is press-and-hold/drag.
+- Scroll is now palm orientation: palm to the camera scrolls down, back of the hand
+  scrolls up. Speed follows how open the hand is (closed = no scroll, full palm = fast).
+- Pinky = Back, pinky + ring = Home.
+- Two-hand zoom and volume are back, but only switch on when the left hand is
+  deliberately brought closer to the camera. A left hand that just happens to be in the
+  frame no longer disturbs the pointer.
 
 ### v0.3.2
 - Fixed a crash when stopping gesture mode (the app used to close down mid-frame).
